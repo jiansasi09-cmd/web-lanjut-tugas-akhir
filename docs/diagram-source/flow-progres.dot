@@ -1,0 +1,4 @@
+digraph G{ rankdir=TB; nodesep=0.35; ranksep=0.28; node[shape=circle,fontname="Helvetica",fontsize=10,width=0.38,fixedsize=true,style=filled,fillcolor="#dbeafe"]; edge[fontname="Helvetica",fontsize=8,arrowsize=0.6];
+1->R1[label=" p<0"]; 1->2[label=" p≥0"]; 2->R1[label=" p>100"]; 2->3[label=" p≤100"]; 3->S[label=" p=100"]; 3->4[label=" p≠100"]; 4->5[label=" p>0"]; 4->U[label=" p=0"]; 5->B[label=" Direncanakan"]; 5->U[label=" lainnya"];
+S->U; B->U; U->E; R1->E;
+R1[label="err",fillcolor="#fee2e2"]; S[label="Selesai",fontsize=7,width=0.55,fillcolor="#dcfce7"]; B[label="Berjalan",fontsize=7,width=0.55,fillcolor="#dcfce7"]; U[label="simpan",fontsize=7,width=0.55,fillcolor="#fef3c7"]; E[label="end",fillcolor="#e5e7eb"]; }

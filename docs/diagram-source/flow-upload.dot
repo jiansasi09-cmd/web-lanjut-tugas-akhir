@@ -1,0 +1,5 @@
+digraph G{ rankdir=TB; nodesep=0.35; ranksep=0.28; node[shape=circle,fontname="Helvetica",fontsize=10,width=0.38,fixedsize=true,style=filled,fillcolor="#dbeafe"]; edge[fontname="Helvetica",fontsize=8,arrowsize=0.6];
+1->2[label=" ok"]; 1->R1[label=" error"]; 2->3[label=" ≤5MB"]; 2->R2[label=" >5MB"]; 3->4[label=" ext ok"]; 3->R3[label=" ext ditolak"]; 4->5[label=" ok"]; 4->R4[label=" Foto bukan gambar"]; 5->6[label=" berhasil"]; 5->R5[label=" gagal"]; 6->E;
+R1->E;R2->E;R3->E;R4->E;R5->E;
+R1[label="r1",fillcolor="#fee2e2"];R2[label="r2",fillcolor="#fee2e2"];R3[label="r3",fillcolor="#fee2e2"];R4[label="r4",fillcolor="#fee2e2"];R5[label="r5",fillcolor="#fee2e2"];6[fillcolor="#dcfce7"];E[label="end",fillcolor="#e5e7eb"];
+{rank=same;2;R1} {rank=same;3;R2} {rank=same;4;R3} {rank=same;5;R4} {rank=same;6;R5} }

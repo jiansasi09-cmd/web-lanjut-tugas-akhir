@@ -2,7 +2,7 @@
 $d1=$_GET['dari']??date('Y-m-01'); $d2=$_GET['sampai']??date('Y-m-d');
 if($kons) $rows=db()->query("SELECT 'Konsolidasi' cabang,b.kode,b.nama,b.satuan,b.stok_min,COALESCE(SUM(s.qty),0) qty FROM inv_barang b LEFT JOIN inv_stok s ON s.barang_id=b.id GROUP BY b.id ORDER BY b.nama")->fetchAll();
 else $rows=stok_rows((int)$cab);
-if(isset($_GET['csv'])){ header('Content-Type: text/csv'); header('Content-Disposition: attachment; filename=laporan-stok.csv'); $o=fopen('php://output','w');
+if(isset($_GET['csv'])){ header('Content-Type: text/csv'); header('Content-Disposition: attachment; filename=laporan-stok.csv'); $o=fopen('php://output','w'); fwrite($o,"\xEF\xBB\xBF");
  fputcsv($o,['Cabang','Kode','Barang','Satuan','Stok','Stok Min']); foreach($rows as $r) fputcsv($o,[$r['cabang'],$r['kode'],$r['nama'],$r['satuan'],$r['qty'],$r['stok_min']]); exit; }
 $rk=db()->prepare("SELECT c.nama,COUNT(t.id) n,COALESCE(SUM(IF(t.tipe='masuk',t.qty,0)),0) masuk,COALESCE(SUM(IF(t.tipe='keluar',t.qty,0)),0) keluar FROM inv_cabang c LEFT JOIN inv_transaksi t ON t.cabang_id=c.id AND DATE(t.created_at) BETWEEN ? AND ?".($kons?"":" WHERE c.id=".(int)$cab)." GROUP BY c.id ORDER BY c.nama");
 $rk->execute([$d1,$d2]); $rk=$rk->fetchAll();

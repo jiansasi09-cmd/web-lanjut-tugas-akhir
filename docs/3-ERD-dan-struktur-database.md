@@ -1,5 +1,9 @@
 # ERD dan Struktur Database: Inventori & Gudang Multi Cabang
 
+![ERD Inventori & Gudang](img/erd.png)
+
+Sumber diagram: `docs/diagram-source/erd.dot` (Graphviz). Versi Mermaid:
+
 ```mermaid
 erDiagram
   inv_cabang ||--o{ inv_stok : memiliki

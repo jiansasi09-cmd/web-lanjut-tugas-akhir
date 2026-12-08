@@ -1,6 +1,6 @@
 ---
 title: "Tantangan dan Rekomendasi Pengembangan Aplikasi Web Skala Perusahaan/Institusi"
-author: "[Isi Nama] | NIM [Isi NIM] | Pemrograman Web Lanjut, Universitas 17 Agustus 1945 Surabaya"
+author: "Jean Gabriel Perboyre Sasi | NIM 1462300204 | Pemrograman Web Lanjut, Universitas 17 Agustus 1945 Surabaya"
 ---
 
 ## Pendahuluan
@@ -49,7 +49,7 @@ Pengembangan aplikasi web skala institusi tidak cukup hanya dengan fitur yang be
 
 Blinowski, G., Ojdowska, A., & Przybyłek, A. (2022). Monolithic vs. microservice architecture: A performance and scalability evaluation. *IEEE Access, 10*, 20357--20374. https://doi.org/10.1109/ACCESS.2022.3152803
 
-Krzysztoń, Ł., Łatwiński, K., & Plechawska-Wójcik, M. (2025). Comparative analysis of selected aspects of web application architectures. *Journal of Computer Sciences Institute, 34*. https://doi.org/10.35784/jcsi.6733
+Krzysztoń, Ł., Łatwiński, K., & Plechawska-Wójcik, M. (2025). Comparative analysis of selected aspects of web application architectures. *Journal of Computer Sciences Institute, 34*, 81--88. https://doi.org/10.35784/jcsi.6733
 
 Masue, W. G., Ngondya, D., & Kondo, T. S. (2024). Quantifying vulnerabilities: A systematic review of the state-of-the-art web-based systems. *Journal of ICT Systems, 2*(1), 72--86. https://doi.org/10.56279/jicts.v2i1.51
 

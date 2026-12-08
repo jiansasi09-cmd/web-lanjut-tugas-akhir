@@ -4,6 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($title ?? 'Aplikasi') ?></title>
 <link rel="stylesheet" href="<?= BASE_SHARED ?>/assets/css/style.css">
+<script src="<?= BASE_SHARED ?>/assets/js/app.js"></script>
 </head><body>
 <header class="topbar">
   <strong><?= e($title ?? 'Aplikasi') ?></strong>

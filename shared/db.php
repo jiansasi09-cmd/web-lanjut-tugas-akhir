@@ -16,5 +16,5 @@ function csrf_token(): string {
     return $_SESSION['csrf'];
 }
 function csrf_check(): void {
-    if (($_POST['csrf'] ?? '') !== ($_SESSION['csrf'] ?? 'x')) { http_response_code(419); exit('Token tidak valid'); }
+    if (!hash_equals($_SESSION['csrf'] ?? '', (string)($_POST['csrf'] ?? ''))) { http_response_code(419); exit('Token tidak valid'); }
 }

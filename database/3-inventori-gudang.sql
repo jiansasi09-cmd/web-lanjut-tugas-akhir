@@ -8,6 +8,6 @@ CREATE TABLE IF NOT EXISTS inv_transaksi(id INT AUTO_INCREMENT PRIMARY KEY,tipe 
 INSERT INTO inv_cabang(nama,alamat) VALUES('Cabang Surabaya','Jl. Semolowaru 45'),('Cabang Malang','Jl. Veteran 10'),('Cabang Sidoarjo','Jl. Pahlawan 7');
 INSERT INTO inv_kategori(nama) VALUES('Elektronik'),('Alat Tulis'),('Perlengkapan Kantor');
 INSERT INTO inv_supplier(nama,telp,alamat) VALUES('PT Maju Jaya','031-555111','Surabaya'),('CV Sumber Rejeki','0341-777222','Malang');
-INSERT INTO inv_users(nama,email,password,role,cabang_id) VALUES('Admin Pusat','admin@gudang.test','$6$HRsm.a1/YjEM1jLB$RImGhU2s3SSmNQ1JS8NkdLj1i52r71iqNwkACXLgPwQ3LLs5bM3AD8Im/6p.78fgyQj/Ihi6QZ9NZ1b6YP0We/','admin',NULL),('Staff Surabaya','staff@gudang.test','$6$HRsm.a1/YjEM1jLB$RImGhU2s3SSmNQ1JS8NkdLj1i52r71iqNwkACXLgPwQ3LLs5bM3AD8Im/6p.78fgyQj/Ihi6QZ9NZ1b6YP0We/','staff',1);
+INSERT INTO inv_users(nama,email,password,role,cabang_id) VALUES('Admin Pusat','admin@gudang.test','$2y$10$.1nJnlv6.iP10hnKOXuvgO9cTQPmLvGsdkUE7k5whXOBqtz.sxBdm','admin',NULL),('Staff Surabaya','staff@gudang.test','$2y$10$ISqkPJdyp7wyBFlapd038eecieguVaLpXmmvd5F4vKSOQ9lJTsak.','staff',1);
 INSERT INTO inv_barang(kode,nama,kategori_id,satuan,stok_min) VALUES('BRG-001','Mouse Wireless',1,'pcs',10),('BRG-002','Keyboard USB',1,'pcs',8),('BRG-003','Kertas A4 80gr',3,'rim',20),('BRG-004','Pulpen Hitam',2,'box',15),('BRG-005','Stapler',3,'pcs',5);
 INSERT INTO inv_stok(cabang_id,barang_id,qty) VALUES(1,1,25),(1,2,6),(1,3,40),(1,4,12),(1,5,9),(2,1,4),(2,2,15),(2,3,22),(3,3,8),(3,4,30);

@@ -1,6 +1,7 @@
 <?php require 'inc.php';
 if($_SERVER['REQUEST_METHOD']==='POST'){ csrf_check(); $id=(int)$_POST['id']; $c=$_SESSION['cart']??[];
- switch($_POST['aksi']){ case 'add': $c[$id]=($c[$id]??0)+1; break; case 'set': if((int)$_POST['qty']>0) $c[$id]=(int)$_POST['qty']; else unset($c[$id]); break; case 'del': unset($c[$id]); }
+ $s=db()->prepare("SELECT stok FROM shop_produk WHERE id=?"); $s->execute([$id]); $stok=$s->fetchColumn();
+ switch($_POST['aksi']??''){ case 'add': if($stok!==false&&$stok>0) $c[$id]=min((int)$stok,($c[$id]??0)+1); break; case 'set': if((int)$_POST['qty']>0&&$stok!==false) $c[$id]=min((int)$stok,(int)$_POST['qty']); else unset($c[$id]); break; case 'del': unset($c[$id]); }
  $_SESSION['cart']=$c; header('Location: cart.php'); exit; }
 $items=[]; $total=0; if(cart()){ $ids=implode(',',array_map('intval',array_keys(cart()))); foreach(db()->query("SELECT * FROM shop_produk WHERE id IN ($ids)") as $p){ $p['qty']=min(cart()[$p['id']],max(1,$p['stok'])); $p['sub']=$p['qty']*$p['harga']; $total+=$p['sub']; $items[]=$p; } }
 $title='Pasar UMKM Lokal'; $nav=nav(); include '../shared/layout/header.php'; ?>

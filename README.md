@@ -1,7 +1,7 @@
 # Tugas Akhir Pemrograman Web Lanjut
 
 Universitas 17 Agustus 1945 Surabaya, Teknik Informatika, Gasal 2026/2027.
-Dosen: Agus Hermanto, S.Kom., M.MT., Ph.D. | Mahasiswa: Jean Gabriel Perboyre Sasi-1462300204z
+Dosen: Agus Hermanto, S.Kom., M.MT., Ph.D. | Mahasiswa: Jean Gabriel Perboyre Sasi / 1462300204
 
 Empat aplikasi web berbasis HTML, CSS, JavaScript, PHP (PDO), dan MySQL, ditambah satu esai.
 
@@ -13,7 +13,7 @@ Empat aplikasi web berbasis HTML, CSS, JavaScript, PHP (PDO), dan MySQL, ditamba
 | 3 | Inventori & Gudang Multi Cabang | http://jean-rf-gd.gamer.gd/3-inventori-gudang/login.php |
 | 4 | Monitoring & Pelaporan Kegiatan | http://jean-rf-gd.gamer.gd/4-monitoring-kegiatan/login.php |
 
-## Akun Demo (password semua: `password123`)
+## Akun Demo (password tiap akun berbeda, tercantum di laporan tugas akhir)
 | Aplikasi | Akun |
 |---|---|
 | 1 | admin@kampus.test, dosen@kampus.test, mhs@kampus.test |
@@ -45,5 +45,5 @@ docs/                   dokumen analisis, UML, ERD, UI/UX, pengujian, esai
 1. Buat database MySQL dan impor semua file di `database/` lewat phpMyAdmin (semua tabel berprefix berbeda sehingga dapat berbagi satu database).
 2. Unggah `shared/` dan keempat folder aplikasi ke direktori publik hosting.
 3. Isi kredensial di `shared/config.php` **hanya pada salinan di hosting** (jangan commit password asli).
-4. Untuk ekspor PDF, letakkan `fpdf.php` dan folder `font` dari fpdf.org di `shared/lib/`.
-5. Aplikasi 4: pastikan folder `4-monitoring-kegiatan/uploads` dapat ditulis (chmod 755 atau 777 bila perlu).
+4. FPDF 1.86 (`fpdf.php` + folder `font`) sudah disertakan di `shared/lib/` untuk ekspor PDF.
+5. Aplikasi 4: pastikan folder `4-monitoring-kegiatan/uploads` dapat ditulis (chmod 755 atau 777 bila perlu) dan berkas `uploads/.htaccess` ikut terunggah agar file tidak bisa diakses langsung.

@@ -1,6 +1,6 @@
 ---
 title: "Smart Campus Service: Analisis Kebutuhan dan Perancangan Sistem"
-author: "[Isi Nama] | NIM [Isi NIM] | Pemrograman Web Lanjut, Universitas 17 Agustus 1945 Surabaya"
+author: "Jean Gabriel Perboyre Sasi | NIM 1462300204 | Pemrograman Web Lanjut, Universitas 17 Agustus 1945 Surabaya"
 ---
 
 # 1. Analisis Kebutuhan
@@ -88,18 +88,18 @@ Hosting atau server dengan PHP 7.4+ dan MySQL/MariaDB, akses phpMyAdmin, FileZil
 1. **Siapkan database.** Buat database MySQL di panel hosting dan catat host, nama database, user, dan password.
 2. **Impor skema.** Buka phpMyAdmin, pilih database, tab *Import*, pilih `database/1-smart-campus.sql`, klik *Import*. Tiga tabel `sc_*` dan tiga akun demo akan dibuat.
 3. **Unggah berkas.** Unggah folder `shared` dan `1-smart-campus` ke direktori publik (`htdocs`).
-4. **Pasang FPDF.** Unduh FPDF dari fpdf.org, lalu letakkan `fpdf.php` dan folder `font` di `htdocs/shared/lib/`.
+4. **FPDF.** Pastikan `fpdf.php` dan folder `font` ikut terunggah di `htdocs/shared/lib/` (sudah disertakan di repositori).
 5. **Atur koneksi.** Edit `htdocs/shared/config.php` di hosting dan isi `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`. Jangan menyimpan password asli di repositori publik.
 6. **Akses aplikasi.** Buka `http://<domain>/1-smart-campus/login.php`.
 
 ## 3.3 Akun Demo
 | Peran | Email | Password |
 |---|---|---|
-| Admin | admin@kampus.test | password123 |
-| Dosen | dosen@kampus.test | password123 |
-| Mahasiswa | mhs@kampus.test | password123 |
+| Admin | admin@kampus.test | (lihat laporan) |
+| Dosen | dosen@kampus.test | (lihat laporan) |
+| Mahasiswa | mhs@kampus.test | (lihat laporan) |
 
-Ganti password akun demo sebelum penggunaan nyata.
+Setiap akun memiliki password berbeda. Untuk database yang sudah terpasang, jalankan `database/ubah-password-akun-demo.sql`.
 
 ## 3.4 Pemecahan Masalah
 | Gejala | Penyebab umum |
