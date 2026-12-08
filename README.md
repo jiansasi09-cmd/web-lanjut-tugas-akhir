@@ -1,7 +1,7 @@
 # Tugas Akhir Pemrograman Web Lanjut
 
 Universitas 17 Agustus 1945 Surabaya, Teknik Informatika, Gasal 2026/2027.
-Dosen: Agus Hermanto, S.Kom., M.MT., Ph.D. | Mahasiswa: **[Isi Nama / NIM]**
+Dosen: Agus Hermanto, S.Kom., M.MT., Ph.D. | Mahasiswa: Jean Gabriel Perboyre Sasi-1462300204z
 
 Empat aplikasi web berbasis HTML, CSS, JavaScript, PHP (PDO), dan MySQL, ditambah satu esai.
 
