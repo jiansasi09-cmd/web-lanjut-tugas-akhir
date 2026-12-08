@@ -1,0 +1,10 @@
+digraph CD{ rankdir=BT; nodesep=0.5; ranksep=0.8; node[shape=record,fontname="Helvetica",fontsize=10,style=filled,fillcolor="#f8fafc"]; edge[fontname="Helvetica",fontsize=9];
+User[label="{User|- id : int\l- nama : string\l- email : string\l- password : string (hash)\l- role : enum\l|+ login() : bool\l+ logout() : void\l+ lihatDashboard() : array\l}"];
+Admin[label="{Admin|+ ubahStatus(id, status, catatan)\l+ kelolaSemuaLayanan()\l}"]; Dosen[label="{Dosen|+ ajukanLayanan()\l+ prosesLayanan(id)\l}"]; Mahasiswa[label="{Mahasiswa|+ ajukanLayanan()\l+ lihatTracking()\l}"];
+Layanan[label="{Layanan|- id : int\l- user_id : int\l- jenis : string\l- judul : string\l- deskripsi : text\l- status : enum\l- catatan : string\l- created_at : datetime\l- updated_at : datetime\l|+ simpan() : void\l+ ubahStatus(status, catatan) : void\l+ daftarUntuk(user) : array\l}"];
+Notifikasi[label="{Notifikasi|- id : int\l- user_id : int\l- pesan : string\l- dibaca : bool\l- created_at : datetime\l|+ kirim(user, pesan) : void\l+ ambilBelumDibaca(user) : array\l}"];
+Laporan[label="{Laporan||+ ekspor(user) : PDF\l+ rekap(user) : array\l}"];
+Admin->User[arrowhead=empty]; Dosen->User[arrowhead=empty]; Mahasiswa->User[arrowhead=empty];
+Layanan->User[arrowhead=none,taillabel="*",headlabel="1",label="diajukan oleh"]; Notifikasi->User[arrowhead=none,taillabel="*",headlabel="1",label="diterima oleh"];
+Laporan->Layanan[style=dashed,arrowhead=open,label="<<use>>"]; Layanan->Notifikasi[style=dashed,arrowhead=open,label="<<create>>"];
+}

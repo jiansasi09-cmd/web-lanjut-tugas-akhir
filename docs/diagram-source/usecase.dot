@@ -1,0 +1,10 @@
+digraph UC{ rankdir=LR; nodesep=0.35; ranksep=1.2; fontname="Helvetica"; node[fontname="Helvetica",fontsize=11]; edge[arrowhead=none,fontname="Helvetica",fontsize=9];
+Mhs[label="Mahasiswa",shape=box,style="rounded,filled",fillcolor="#dbeafe"]; Dsn[label="Dosen",shape=box,style="rounded,filled",fillcolor="#dcfce7"]; Adm[label="Admin",shape=box,style="rounded,filled",fillcolor="#fef3c7"];
+subgraph cluster_s{label="Sistem Smart Campus Service"; style="rounded"; fontsize=13;
+ U1[shape=ellipse,label="Login / Logout"]; U2[shape=ellipse,label="Ajukan Layanan"]; U3[shape=ellipse,label="Lihat Tracking Status"]; U4[shape=ellipse,label="Terima Notifikasi"]; U5[shape=ellipse,label="Lihat Dashboard Statistik"];
+ U6[shape=ellipse,label="Proses Layanan\n(set Diproses)"]; U7[shape=ellipse,label="Ubah Status &\nBeri Catatan"]; U8[shape=ellipse,label="Kirim Notifikasi",style=dashed]; U9[shape=ellipse,label="Ekspor Laporan PDF"]; }
+Mhs->U1;Mhs->U2;Mhs->U3;Mhs->U4;Mhs->U5;Mhs->U9;
+Dsn->U1;Dsn->U2;Dsn->U3;Dsn->U4;Dsn->U5;Dsn->U6;Dsn->U9;
+Adm->U1;Adm->U4;Adm->U5;Adm->U7;Adm->U9;
+U6->U8[style=dashed,arrowhead=open,label="<<include>>"]; U7->U8[style=dashed,arrowhead=open,label="<<include>>"]; U2->U8[style=dashed,arrowhead=open,label="<<include>>"];
+}

@@ -1,0 +1,9 @@
+digraph AD{ rankdir=TB; nodesep=0.4; ranksep=0.35; node[fontname="Helvetica",fontsize=11,shape=box,style="rounded,filled"]; edge[fontname="Helvetica",fontsize=10];
+S[shape=circle,label="",width=0.25,fillcolor=black]; E[shape=doublecircle,label="",width=0.2,fillcolor=black];
+A1[label="[Pengguna] Login",fillcolor="#dbeafe"]; B1[label="[Sistem] Validasi kredensial & role",fillcolor="#dcfce7"];
+A2[label="[Pengguna] Isi form pengajuan\n(jenis, judul, deskripsi)",fillcolor="#dbeafe"]; A3[label="[Pengguna] Kirim pengajuan",fillcolor="#dbeafe"];
+B2[shape=diamond,style=filled,fillcolor="#dcfce7",label="Data\nvalid?"]; B3[label="[Sistem] Simpan layanan (status: Diajukan)",fillcolor="#dcfce7"]; B4[label="[Sistem] Kirim notifikasi ke Admin",fillcolor="#dcfce7"];
+C1[label="[Admin/Dosen] Terima notifikasi, buka menu Kelola",fillcolor="#fef3c7"]; C2[label="[Admin/Dosen] Tinjau pengajuan",fillcolor="#fef3c7"];
+C3[label="[Admin/Dosen] Pilih status (Diproses / Selesai / Ditolak) + catatan",fillcolor="#fef3c7"];
+B5[label="[Sistem] Simpan status & catatan",fillcolor="#dcfce7"]; B6[label="[Sistem] Kirim notifikasi ke pemohon",fillcolor="#dcfce7"]; A9[label="[Pengguna] Pantau status di halaman Tracking",fillcolor="#dbeafe"];
+S->A1->B1->A2->A3->B2; B2->A2[label=" tidak"]; B2->B3[label=" ya"]; B3->B4->C1->C2->C3->B5->B6->A9->E; }

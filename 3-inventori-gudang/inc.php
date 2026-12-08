@@ -1,0 +1,5 @@
+<?php require __DIR__.'/../shared/auth.php';
+function nav(){ $n=['Dashboard'=>'index.php','Stok'=>'stok.php','Transaksi'=>'transaksi.php','Laporan'=>'laporan.php']; if(user()['role']==='admin') $n['Master Data']='master.php'; return $n; }
+function scope(){ static $c=false; if(user()['role']==='admin') return null; if($c===false){ $s=db()->prepare("SELECT cabang_id FROM inv_users WHERE id=?"); $s->execute([user()['id']]); $c=$s->fetchColumn()?:null; } return $c; }
+function stok_rows($cab=null){ return db()->query("SELECT c.id cid,c.nama cabang,b.id bid,b.kode,b.nama,b.satuan,b.stok_min,COALESCE(s.qty,0) qty FROM inv_cabang c CROSS JOIN inv_barang b LEFT JOIN inv_stok s ON s.cabang_id=c.id AND s.barang_id=b.id".($cab?" WHERE c.id=".(int)$cab:"")." ORDER BY c.nama,b.nama")->fetchAll(); }
+function opts($t,$sel=null,$all=false){ if($all) echo "<option value='all'>Semua (Konsolidasi)</option>"; foreach(db()->query("SELECT id,nama FROM $t ORDER BY nama") as $r) echo "<option value='{$r['id']}'".($r['id']==$sel?' selected':'').">".e($r['nama'])."</option>"; }
